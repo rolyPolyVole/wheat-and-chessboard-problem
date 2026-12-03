@@ -37,7 +37,7 @@ data class MessagesConfig(
     val dayStart: String? = "<gray><b>Day <day></b> has begun! Collect <aqua><total></aqua>x <gold><item></gold>.</gray>",
     val reminder: String? = "<gray><b><red><time_left> left!</red></b> You still need <aqua><remaining></aqua>x more <gold><item></gold>.</gray>",
     val dayComplete: String? = "<green>You completed <b>day <day></b>, congrats!</green>",
-    val dayFail: String? = "<red><gray><player></gray> failed <b>day <day></b> and is eliminated.</red>",
+    val dayFail: String? = "<red><gray><player></gray> failed <b>day <day></b> and is now eliminated.</red>",
     val challengeEnd: String? = "<gold><b>The challenge is over!</b> There were <aqua><survivors></aqua> survivors.</gold>",
     val info: String? = "<gray>Info on: <b>Day <day></b><newline><green><players_left></green>/<yellow><players_total></yellow> players left<newline><red><b><time_left></b></red> remain<newline>Items collected: <aqua><collected>/<total></aqua></gray>",
     val infoEliminated: String? = "<red>You are out of the challenge.</red>"
