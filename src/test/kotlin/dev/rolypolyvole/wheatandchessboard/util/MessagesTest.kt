@@ -3,6 +3,7 @@ package dev.rolypolyvole.wheatandchessboard.util
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer
 import kotlin.test.Test
 import kotlin.test.assertContains
+import kotlin.test.assertEquals
 
 class MessagesTest {
     private fun render(template: String, placeholders: Map<String, Any> = mapOf()): String {
@@ -20,6 +21,13 @@ class MessagesTest {
     @Test
     fun keepsPlaceholderValuesLiteral() {
         assertContains(render("<player> failed", mapOf("player" to "<red>Steve")), "<red>Steve failed")
+    }
+
+    @Test
+    fun pluralizesEveryCountExceptOne() {
+        assertEquals("player", Messages.plural(1, "player"))
+        assertEquals("players", Messages.plural(0, "player"))
+        assertEquals("are", Messages.plural(3, "is", "are"))
     }
 
     @Test

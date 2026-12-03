@@ -33,7 +33,7 @@ class SyncCommand {
         val target = parseTime(time.trim(), now)
 
         if (target == null) {
-            source.sendFailure(Component.literal("Use a time like 00:00 or a date and time like 2026-11-12T00:00."))
+            source.sendFailure(Component.literal("Could not parse the time."))
             return 0
         }
 
@@ -49,7 +49,12 @@ class SyncCommand {
             return 0
         }
 
-        source.sendSuccess({ Component.literal("Day ${challenge.state.day} now ends in ${Messages.duration(timeLeft)}.") }, true)
+        val message = Messages.component(
+            "<gray><b>Day <day></b> now ends in <red><time_left></red>.</gray>",
+            mapOf("day" to challenge.state.day, "time_left" to Messages.duration(timeLeft))
+        )
+
+        source.sendSuccess({ message }, true)
         return Command.SINGLE_SUCCESS
     }
 

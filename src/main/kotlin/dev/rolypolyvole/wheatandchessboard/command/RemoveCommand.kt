@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType.getString
 import com.mojang.brigadier.arguments.StringArgumentType.word
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import dev.rolypolyvole.wheatandchessboard.game.Challenge
+import dev.rolypolyvole.wheatandchessboard.util.Messages
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands.LEVEL_GAMEMASTERS
 import net.minecraft.commands.Commands.argument
@@ -32,11 +33,13 @@ class RemoveCommand {
         val challenge = Challenge.current ?: return 0
 
         if (!challenge.remove(name)) {
-            source.sendFailure(Component.literal("$name is not in the challenge."))
+            source.sendFailure(Component.literal("That player is not in the challenge."))
             return 0
         }
 
-        source.sendSuccess({ Component.literal("Removed $name from the challenge.") }, true)
+        val message = Messages.component("<gray>Removed <aqua><player></aqua> from the challenge.</gray>", mapOf("player" to name))
+
+        source.sendSuccess({ message }, true)
         return Command.SINGLE_SUCCESS
     }
 
@@ -45,11 +48,16 @@ class RemoveCommand {
         val removed = challenge.removeAll()
 
         if (removed == 0) {
-            source.sendFailure(Component.literal("Nobody is in the challenge."))
+            source.sendFailure(Component.literal("The challenge is currently empty."))
             return 0
         }
 
-        source.sendSuccess({ Component.literal("Removed $removed player(s) from the challenge.") }, true)
+        val message = Messages.component(
+            "<gray>Removed <aqua><count></aqua> <players> from the challenge.</gray>",
+            mapOf("count" to removed, "players" to Messages.plural(removed, "player"))
+        )
+
+        source.sendSuccess({ message }, true)
         return Command.SINGLE_SUCCESS
     }
 

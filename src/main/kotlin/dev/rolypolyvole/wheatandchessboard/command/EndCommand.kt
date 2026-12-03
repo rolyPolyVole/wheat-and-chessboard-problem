@@ -3,6 +3,7 @@ package dev.rolypolyvole.wheatandchessboard.command
 import com.mojang.brigadier.Command
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import dev.rolypolyvole.wheatandchessboard.game.Challenge
+import dev.rolypolyvole.wheatandchessboard.util.Messages
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands.LEVEL_GAMEMASTERS
 import net.minecraft.commands.Commands.hasPermission
@@ -28,9 +29,10 @@ class EndCommand {
             return 0
         }
 
-        val reply = if (abort) "Aborted the challenge." else "Ended the challenge."
+        val reply = if (abort) "<gray>Aborted the challenge.</gray>" else "<gray>Ended the challenge.</gray>"
+        val message = Messages.component(reply)
 
-        source.sendSuccess({ Component.literal(reply) }, true)
+        source.sendSuccess({ message }, true)
         return Command.SINGLE_SUCCESS
     }
 }

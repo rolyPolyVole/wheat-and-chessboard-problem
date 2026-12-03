@@ -6,6 +6,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType.integer
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import dev.rolypolyvole.wheatandchessboard.config.ModConfig
 import dev.rolypolyvole.wheatandchessboard.game.Challenge
+import dev.rolypolyvole.wheatandchessboard.util.Messages
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands.LEVEL_GAMEMASTERS
 import net.minecraft.commands.Commands.argument
@@ -29,7 +30,7 @@ class StartCommand {
         val totalDays = ModConfig.config.totalDays
 
         if (day > totalDays) {
-            source.sendFailure(Component.literal("The challenge only has $totalDays days."))
+            source.sendFailure(Component.literal("The challenge does not last that long."))
             return 0
         }
 
@@ -39,9 +40,19 @@ class StartCommand {
         }
 
         val players = challenge.state.players.size
-        val hint = if (players == 0) "Nobody is in it yet, add players with /wheatandchess add." else "$players player(s) are in it."
+        val message = Messages.component(
+            "<gray>Started the challenge on <b>day <day></b>!<newline>" +
+                "Use <click:suggest_command:'/wheatandchess add '><aqua>/wheatandchess add</aqua></click> to add players.<newline>" +
+                "There <is> currently <aqua><count></aqua> <players>.</gray>",
+            mapOf(
+                "day" to day,
+                "is" to Messages.plural(players, "is", "are"),
+                "count" to players,
+                "players" to Messages.plural(players, "player")
+            )
+        )
 
-        source.sendSuccess({ Component.literal("Started the challenge on day $day. $hint") }, true)
+        source.sendSuccess({ message }, true)
         return Command.SINGLE_SUCCESS
     }
 }

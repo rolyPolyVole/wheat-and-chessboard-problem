@@ -17,9 +17,16 @@ object Messages {
 
     fun format(template: String?, placeholders: Map<String, Any>): Component? {
         if (template == null) return null
+        return component(template, placeholders)
+    }
 
+    fun component(template: String, placeholders: Map<String, Any> = mapOf()): Component {
         val tree = json.serializeToTree(parse(template, placeholders))
         return ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, tree).getOrThrow()
+    }
+
+    fun plural(count: Int, singular: String, plural: String = "${singular}s"): String {
+        return if (count == 1) singular else plural
     }
 
     fun toJson(message: Component): JsonElement {
