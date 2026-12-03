@@ -19,6 +19,7 @@
         "dayComplete": "<green>You completed <b>day <day></b>, congrats!</green>",
         "dayFail": "<red><gray><player></gray> failed <b>day <day></b> and is now eliminated.</red>",
         "challengeEnd": "<gold><b>The challenge is over!</b> There were <aqua><survivors></aqua> survivors.</gold>",
+        "challengeEndSingular": "<gold><b>The challenge is over!</b> There was <aqua><survivors></aqua> survivor.</gold>",
         "info": "<gray>Info on: <b>Day <day></b><newline><green><players_left></green>/<yellow><players_total></yellow> players left<newline><red><b><time_left></b></red> remain<newline>Items collected: <aqua><collected>/<total></aqua></gray>",
         "infoEliminated": "<red>You are out of the challenge.</red>"
     }
