@@ -40,8 +40,6 @@ dependencies {
     }
 
     include("net.kyori:option:${project.property("kyori_option_version")}")
-
-    testImplementation(kotlin("test"))
 }
 
 tasks.processResources {
@@ -60,8 +58,4 @@ tasks.jar {
     from("LICENSE.txt") {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
-}
-
-tasks.test {
-    useJUnitPlatform()
 }
