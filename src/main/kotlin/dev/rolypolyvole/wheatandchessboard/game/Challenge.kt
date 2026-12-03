@@ -118,6 +118,15 @@ class Challenge(private val server: MinecraftServer) {
         return true
     }
 
+    fun removeAll(): Int {
+        val removed = state.players.size
+        if (removed == 0) return 0
+
+        state.players.clear()
+        save()
+        return removed
+    }
+
     fun syncDayEnd(timeLeft: Long): Boolean {
         if (!state.active) return false
 

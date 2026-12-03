@@ -18,6 +18,10 @@ class RemoveCommand {
         return literal("remove")
             .requires(hasPermission(LEVEL_GAMEMASTERS))
             .then(
+                literal("all")
+                    .executes { removeAll(it.source) }
+            )
+            .then(
                 argument("player", word())
                     .suggests { _, builder -> SharedSuggestionProvider.suggest(participantNames(), builder) }
                     .executes { remove(it.source, getString(it, "player")) }
@@ -33,6 +37,19 @@ class RemoveCommand {
         }
 
         source.sendSuccess({ Component.literal("Removed $name from the challenge.") }, true)
+        return Command.SINGLE_SUCCESS
+    }
+
+    private fun removeAll(source: CommandSourceStack): Int {
+        val challenge = Challenge.current ?: return 0
+        val removed = challenge.removeAll()
+
+        if (removed == 0) {
+            source.sendFailure(Component.literal("Nobody is in the challenge."))
+            return 0
+        }
+
+        source.sendSuccess({ Component.literal("Removed $removed player(s) from the challenge.") }, true)
         return Command.SINGLE_SUCCESS
     }
 
