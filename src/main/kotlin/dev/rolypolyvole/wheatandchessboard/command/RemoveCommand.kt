@@ -6,12 +6,12 @@ import com.mojang.brigadier.arguments.StringArgumentType.word
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import dev.rolypolyvole.wheatandchessboard.game.Challenge
 import dev.rolypolyvole.wheatandchessboard.util.Messages
+import net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS
 import net.minecraft.commands.CommandSourceStack
-import net.minecraft.commands.Commands.LEVEL_GAMEMASTERS
 import net.minecraft.commands.Commands.argument
 import net.minecraft.commands.Commands.hasPermission
 import net.minecraft.commands.Commands.literal
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.network.chat.Component
 
 class RemoveCommand {
@@ -24,7 +24,7 @@ class RemoveCommand {
             )
             .then(
                 argument("player", word())
-                    .suggests { _, builder -> SharedSuggestionProvider.suggest(participantNames(), builder) }
+                    .suggests { _, builder -> SuggestionContext.suggest(participantNames(), builder) }
                     .executes { remove(it.source, getString(it, "player")) }
             )
     }

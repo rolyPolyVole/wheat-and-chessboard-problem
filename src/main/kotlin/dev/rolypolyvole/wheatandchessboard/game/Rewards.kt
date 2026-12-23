@@ -11,7 +11,7 @@ object Rewards {
     }
 
     fun run(server: MinecraftServer, commands: List<String>) {
-        val source = server.createCommandSourceStack().withSuppressedOutput()
+        val source = server.createCommandSourceStack()?.withSuppressedOutput() ?: return
 
         for (command in commands) {
             try {

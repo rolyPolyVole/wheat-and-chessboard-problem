@@ -3,8 +3,8 @@ package dev.rolypolyvole.wheatandchessboard.command
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import dev.rolypolyvole.wheatandchessboard.game.Challenge
 import dev.rolypolyvole.wheatandchessboard.util.Messages
+import net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS
 import net.minecraft.commands.CommandSourceStack
-import net.minecraft.commands.Commands.LEVEL_GAMEMASTERS
 import net.minecraft.commands.Commands.argument
 import net.minecraft.commands.Commands.hasPermission
 import net.minecraft.commands.Commands.literal
